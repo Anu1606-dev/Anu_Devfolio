@@ -7,6 +7,7 @@ const links = [
   { label: 'Projects', path: '/projects' },
   { label: 'Journey', path: '/journey' },
   { label: 'Skills', path: '/skills' },
+  { label: 'Cloud + AI', path: '/cloud-ai' },
   { label: 'Contact', path: '/contact' },
 ]
 

@@ -20,7 +20,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/"
+            href="https://linkedin.com/in/anushka-sarkar-07b2502b9"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1 hover:text-[var(--primary)]"

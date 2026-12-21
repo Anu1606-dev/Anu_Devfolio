@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Journey from './pages/Journey'
 import Skills from './pages/Skills'
+import CloudAI from './pages/CloudAI'
 import Contact from './pages/Contact'
 
 import Nexora from './pages/project-details/Nexora'
@@ -25,6 +26,7 @@ function App() {
           <Route path="/projects/snapspend" element={<SnapSpend />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="/cloud-ai" element={<CloudAI />} />
           <Route path="/contact" element={<Contact />} />
         </Route>
       </Routes>
