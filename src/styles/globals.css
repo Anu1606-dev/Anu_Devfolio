@@ -137,3 +137,16 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Prevent accidental horizontal scrolling on small screens */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}

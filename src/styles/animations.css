@@ -55,3 +55,19 @@
 .pulse-soft {
   animation: pulse-soft 2.5s ease-in-out infinite;
 }
+
+.hero-glow {
+  animation: hero-glow 7s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+  from {
+    transform: scale(0.92);
+    opacity: 0.25;
+  }
+
+  to {
+    transform: scale(1.08);
+    opacity: 0.5;
+  }
+}
