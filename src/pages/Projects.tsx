@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import useScrollReveal from '../hooks/useScrollReveal'
 import { ArrowDownRight, ArrowUpRight, Code2, Layers3, Sparkles } from 'lucide-react'
 import { Link } from 'react-router'
 
@@ -67,6 +68,7 @@ const projects: Project[] = [
 const filters: Category[] = ['All', 'Full Stack', 'Cloud & AI', 'Web App']
 
 export default function Projects() {
+  const revealRef = useScrollReveal()
   const [activeFilter, setActiveFilter] = useState<Category>('All')
 
   const visibleProjects = useMemo(
@@ -118,11 +120,11 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="projects-grid">
+        <div  ref={revealRef} className="projects-grid">
           {visibleProjects.map((project) => (
             <article
               key={project.name}
-              className={`project-card surface-card ${project.accent} ${
+              className={`project-card gsap-reveal surface-card ${project.accent} ${
                 project.featured ? 'project-card-featured' : ''
               }`}
             >

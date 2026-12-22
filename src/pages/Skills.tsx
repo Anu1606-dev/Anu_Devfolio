@@ -7,6 +7,7 @@ import {
   Wrench,
   Sparkles,
 } from 'lucide-react'
+import useScrollReveal from '../hooks/useScrollReveal'
 
 const skillGroups = [
   {
@@ -54,6 +55,7 @@ const skillGroups = [
 ]
 
 export default function Skills() {
+  const revealRef = useScrollReveal()
   return (
     <main className="skills-page section-padding">
       <div className="container">
@@ -72,13 +74,13 @@ export default function Skills() {
           </p>
         </header>
 
-        <div className="skills-grid">
+        <div ref={revealRef} className="skills-grid">
           {skillGroups.map((group, index) => {
             const Icon = group.icon
 
             return (
               <article
-                className={`skills-card surface-card ${group.accent}`}
+                className={`skills-card gsap-reveal surface-card ${group.accent}`}
                 key={group.title}
               >
                 <div className="skills-card-top">

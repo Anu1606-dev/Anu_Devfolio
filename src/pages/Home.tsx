@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -7,12 +9,36 @@ import {
 import heroIllustration from '../assets/hero-illustration.png'
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null)
+
+useLayoutEffect(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const ctx = gsap.context(() => {
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+    intro
+      .fromTo(
+        '.hero-content',
+        { autoAlpha: 0, y: 30 },
+        { autoAlpha: 1, y: 0, duration: 0.8 },
+      )
+      .fromTo(
+        '.hero-visual',
+        { autoAlpha: 0, scale: 0.92, y: 15 },
+        { autoAlpha: 1, scale: 1, y: 0, duration: 0.9 },
+        '-=0.5',
+      )
+  }, heroRef)
+
+  return () => ctx.revert()
+}, [])
+
   return (
-    <section className="container relative flex min-h-[calc(100svh-100px)] items-center overflow-hidden py-10 md:py-16">
+    <section ref={heroRef} className="container relative flex min-h-[calc(100svh-100px)] items-center overflow-hidden py-10 md:py-16">
       <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
 
         {/* Hero content */}
-        <div className="relative z-10 fade-up">
+        <div className="relative z-10 hero-content">
           <div className="mono-font mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[10px] text-[var(--primary)] shadow-sm sm:text-xs">
             <Sparkles size={15} />
             HELLO WORLD! I'M ANUSHKA
@@ -85,7 +111,7 @@ export default function Home() {
         </div>
 
         {/* Pastel 3D illustration */}
-        <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[570px]">
+        <div className="hero-visual relative mx-auto w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[570px]">
           <div className="hero-glow absolute inset-[12%] rounded-full bg-[var(--pink)] opacity-40 blur-[85px]" />
 
           <div className="float-slow relative">
