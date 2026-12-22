@@ -1802,3 +1802,62 @@ body {
   }
 }
 
+
+/* Contact form interactive fields */
+
+.contact-form input:not([type="hidden"]):not(.contact-honeypot),
+.contact-form textarea {
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease,
+    transform 250ms ease;
+}
+
+.contact-form input:not([type="hidden"]):not(.contact-honeypot):hover,
+.contact-form textarea:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background-color: var(--surface);
+}
+
+.contact-form input:not([type="hidden"]):not(.contact-honeypot):focus,
+.contact-form textarea:focus {
+  border-color: var(--primary);
+  background-color: var(--surface);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent),
+    0 5px 18px color-mix(in srgb, var(--primary) 9%, transparent);
+  transform: translateY(-1px);
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: none;
+}
+
+/* Contact button feedback */
+
+.contact-submit {
+  cursor: pointer;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 18%, transparent);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    opacity 250ms ease;
+}
+
+.contact-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--primary) 28%, transparent);
+  opacity: 1;
+}
+
+.contact-submit:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.contact-submit:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
