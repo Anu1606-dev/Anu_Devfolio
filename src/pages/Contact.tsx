@@ -15,6 +15,7 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
@@ -26,7 +27,7 @@ export default function Contact() {
 
     try {
       const response = await fetch(
-        'https://formsubmit.co/ajax/sarkaranushka614@gmail.com',
+        'https://formspree.io/f/xdezwrbj',
         {
           method: 'POST',
           headers: {
@@ -36,10 +37,21 @@ export default function Contact() {
         },
       )
 
-      const result = await response.json()
+      const result: {
+        ok?: boolean
+        error?: string
+        errors?: Array<{ message?: string }>
+      } | null = await response.json().catch(() => null)
 
-      if (!response.ok || result.success !== 'true') {
-        throw new Error(result.message || 'Unable to send your message.')
+      if (!response.ok || result?.ok === false) {
+        const details = result?.errors
+          ?.map((item) => item.message)
+          .filter(Boolean)
+          .join(' ')
+
+        throw new Error(
+          details || result?.error || 'Unable to send your message.',
+        )
       }
 
       setStatus('success')
@@ -146,7 +158,7 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="contact-form">
             <input
               type="text"
-              name="_honey"
+              name="_gotcha"
               className="contact-honeypot"
               tabIndex={-1}
               autoComplete="off"
