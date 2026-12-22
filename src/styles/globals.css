@@ -81,12 +81,10 @@ svg {
 }
 
 .text-gradient {
-  background: linear-gradient(
-    120deg,
-    var(--primary),
-    var(--coral),
-    var(--pink)
-  );
+  background: linear-gradient(120deg,
+      var(--primary),
+      var(--coral),
+      var(--pink));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -332,11 +330,11 @@ body {
   height: 88px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,0.8);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 26px;
   color: #7C3AED;
-  background: rgba(255,255,255,0.7);
-  box-shadow: 0 15px 35px rgba(124,58,237,0.15);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 15px 35px rgba(124, 58, 237, 0.15);
   font-family: "Syne", sans-serif;
   font-size: 43px;
 }
@@ -362,7 +360,7 @@ body {
   letter-spacing: -0.04em;
 }
 
-.project-card-content > p {
+.project-card-content>p {
   min-height: 58px;
   color: var(--muted);
   font-size: 13px;
@@ -402,6 +400,24 @@ body {
 .project-view-link:hover svg {
   transform: translate(3px, -3px);
 }
+
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px 17px;
+  margin-top: 4px;
+}
+
+.project-actions .project-view-link {
+  white-space: nowrap;
+}
+
+.project-actions .project-view-link svg {
+  flex-shrink: 0;
+}
+
 
 .projects-empty {
   padding: 40px;
@@ -755,6 +771,7 @@ body {
 
 /* Responsive Journey and Skills */
 @media (max-width: 700px) {
+
   .journey-heading,
   .skills-heading {
     margin-bottom: 40px;
@@ -890,7 +907,7 @@ body {
   letter-spacing: -.045em;
 }
 
-.cloud-section-heading > div > p:last-child {
+.cloud-section-heading>div>p:last-child {
   color: var(--muted);
   font-size: 13px;
 }
@@ -963,7 +980,7 @@ body {
   gap: 5px;
 }
 
-.architecture-node-copy > span {
+.architecture-node-copy>span {
   color: var(--muted);
   font-size: 9px;
   letter-spacing: .08em;
@@ -973,7 +990,7 @@ body {
   font-size: 13px;
 }
 
-.architecture-node > svg {
+.architecture-node>svg {
   color: var(--muted);
 }
 
@@ -1178,7 +1195,7 @@ body {
   background: var(--surface);
 }
 
-.cloud-concept-card > svg {
+.cloud-concept-card>svg {
   color: var(--primary);
   margin-bottom: 19px;
 }
@@ -1421,7 +1438,7 @@ body {
   padding: 25px 2px 20px;
 }
 
-.contact-note > span,
+.contact-note>span,
 .contact-form-heading span {
   color: var(--primary);
   font-size: 10px;
@@ -1446,7 +1463,7 @@ body {
   margin-top: 14px;
 }
 
-.contact-links > a {
+.contact-links>a {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -1457,7 +1474,7 @@ body {
   transition: border-color var(--transition), transform var(--transition);
 }
 
-.contact-links > a:hover {
+.contact-links>a:hover {
   transform: translateY(-2px);
   border-color: var(--primary);
 }
@@ -1474,7 +1491,7 @@ body {
   font-weight: 700;
 }
 
-.contact-links > a > span:nth-child(2) {
+.contact-links>a>span:nth-child(2) {
   display: grid;
   flex: 1;
   gap: 3px;
@@ -1491,7 +1508,7 @@ body {
   font-size: 13px;
 }
 
-.contact-links > a > svg:last-child {
+.contact-links>a>svg:last-child {
   color: var(--muted);
 }
 
@@ -1607,14 +1624,16 @@ body {
 .contact-spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(255,255,255,0.4);
+  border: 2px solid rgba(255, 255, 255, 0.4);
   border-top-color: white;
   border-radius: 50%;
   animation: contact-spin 0.7s linear infinite;
 }
 
 @keyframes contact-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .contact-feedback {
@@ -1747,6 +1766,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .mobile-nav-panel,
   .mobile-nav-item {
     animation: none;
@@ -1860,4 +1880,3 @@ body {
   outline: 2px solid var(--primary);
   outline-offset: 4px;
 }
-
