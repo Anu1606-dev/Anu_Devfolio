@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router'
 import { Menu, Moon, Sun, X } from 'lucide-react'
@@ -22,29 +23,43 @@ export default function Navbar() {
     localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
   const toggleTheme = () => {
     setTheme((current) => current === 'light' ? 'dark' : 'light')
   }
 
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `nav-link group relative rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+      isActive
+        ? 'bg-[var(--surface-secondary)] text-[var(--primary)] shadow-[var(--shadow)]'
+        : 'text-[var(--muted)] hover:-translate-y-0.5 hover:bg-[var(--surface)] hover:text-[var(--foreground)] hover:shadow-[var(--shadow)] active:scale-95'
+    }`
+
   return (
     <header className="container relative z-50 flex items-center justify-between gap-4 py-5">
-      <NavLink to="/" className="display-font text-2xl font-extrabold">
+      <NavLink
+        to="/"
+        onClick={() => setMenuOpen(false)}
+        className="display-font text-2xl font-extrabold transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 active:scale-95"
+      >
         ANU<span className="text-[var(--primary)]">.</span>
       </NavLink>
 
-      <nav className="hidden items-center gap-7 md:flex">
+      <nav className="hidden items-center gap-2 md:flex">
         {links.map((link) => (
           <NavLink
             key={link.path}
             to={link.path}
             end={link.path === '/'}
-            className={({ isActive }) =>
-              `text-sm font-medium transition-colors ${
-                isActive
-                  ? 'text-[var(--primary)]'
-                  : 'text-[var(--muted)] hover:text-[var(--foreground)]'
-              }`
-            }
+            className={navLinkClass}
           >
             {link.label}
           </NavLink>
@@ -56,7 +71,7 @@ export default function Navbar() {
           type="button"
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--primary)] transition hover:bg-[var(--surface-secondary)]"
+          className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--primary)] transition-all duration-300 hover:-translate-y-0.5 hover:rotate-12 hover:shadow-[var(--shadow)] active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
         >
           {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
         </button>
@@ -66,25 +81,31 @@ export default function Navbar() {
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
-          className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 md:hidden"
+          className="rounded-full border border-[var(--border)] bg-[var(--surface)] p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow)] active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] md:hidden"
         >
-          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          <span className="block transition-transform duration-300">
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          </span>
         </button>
       </div>
 
       {menuOpen && (
-        <nav className="absolute left-0 right-0 top-full flex flex-col gap-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow)] md:hidden">
-          {links.map((link) => (
+        <nav
+          aria-label="Mobile navigation"
+          className="mobile-nav-panel absolute left-0 right-0 top-full flex flex-col gap-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow)] md:hidden"
+        >
+          {links.map((link, index) => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.path === '/'}
               onClick={() => setMenuOpen(false)}
+              style={{ animationDelay: `${index * 55}ms` }}
               className={({ isActive }) =>
-                `rounded-xl px-4 py-3 text-sm font-medium ${
+                `mobile-nav-item rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
                   isActive
-                    ? 'bg-[var(--surface-secondary)] text-[var(--primary)]'
-                    : 'text-[var(--muted)]'
+                    ? 'bg-[var(--surface-secondary)] text-[var(--primary)] shadow-[var(--shadow)]'
+                    : 'text-[var(--muted)] hover:translate-x-1 hover:bg-[var(--surface-secondary)] hover:text-[var(--foreground)] hover:shadow-[var(--shadow)] active:scale-[0.98]'
                 }`
               }
             >
