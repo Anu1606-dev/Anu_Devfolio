@@ -7,6 +7,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import heroIllustration from '../assets/hero-illustration.png'
+import DeveloperTerminal from '../components/features/DeveloperTerminal'
 
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null)
@@ -34,7 +35,8 @@ useLayoutEffect(() => {
 }, [])
 
   return (
-    <section ref={heroRef} className="container relative flex min-h-[calc(100svh-100px)] items-center overflow-hidden py-10 md:py-16">
+    <>
+      <section ref={heroRef} className="container relative flex min-h-[calc(100svh-100px)] items-center overflow-hidden py-10 md:py-16">
       <div className="grid w-full items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4">
 
         {/* Hero content */}
@@ -138,6 +140,8 @@ useLayoutEffect(() => {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+      <DeveloperTerminal />
+    </>
   )
 }

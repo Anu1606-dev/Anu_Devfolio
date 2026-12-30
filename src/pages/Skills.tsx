@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import useScrollReveal from '../hooks/useScrollReveal'
+import SkillConstellation from '../components/features/SkillConstellation'
 
 const skillGroups = [
   {
@@ -56,6 +57,7 @@ const skillGroups = [
 
 export default function Skills() {
   const revealRef = useScrollReveal()
+
   return (
     <main className="skills-page section-padding">
       <div className="container">
@@ -74,36 +76,46 @@ export default function Skills() {
           </p>
         </header>
 
-        <div ref={revealRef} className="skills-grid">
-          {skillGroups.map((group, index) => {
-            const Icon = group.icon
+        <SkillConstellation />
 
-            return (
-              <article
-                className={`skills-card gsap-reveal surface-card ${group.accent}`}
-                key={group.title}
-              >
-                <div className="skills-card-top">
-                  <div className="skills-icon">
-                    <Icon size={23} />
+        <section className="skills-overview">
+          <div className="skills-overview-heading">
+            <p className="mono-font">THE BIG PICTURE</p>
+            <h2 className="display-font">My technical toolkit.</h2>
+            <span>A quick overview of the areas I explore and work with.</span>
+          </div>
+
+          <div ref={revealRef} className="skills-grid">
+            {skillGroups.map((group, index) => {
+              const Icon = group.icon
+
+              return (
+                <article
+                  className={`skills-card gsap-reveal surface-card ${group.accent}`}
+                  key={group.title}
+                >
+                  <div className="skills-card-top">
+                    <div className="skills-icon">
+                      <Icon size={23} />
+                    </div>
+                    <span className="skills-index mono-font">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </div>
-                  <span className="skills-index mono-font">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                </div>
 
-                <h2 className="display-font">{group.title}</h2>
-                <p className="skills-subtitle">{group.subtitle}</p>
+                  <h3 className="display-font">{group.title}</h3>
+                  <p className="skills-subtitle">{group.subtitle}</p>
 
-                <div className="skills-list">
-                  {group.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </article>
-            )
-          })}
-        </div>
+                  <div className="skills-list">
+                    {group.skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
 
         <section className="skills-bottom">
           <div className="skills-bottom-icon">

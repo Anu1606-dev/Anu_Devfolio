@@ -14,7 +14,7 @@ export default function Footer() {
             href="https://github.com/Anu1606-dev"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1 hover:text-[var(--primary)]"
+            className="footer-interactive-link flex items-center gap-1"
           >
             GitHub <ArrowUpRight size={14} />
           </a>
@@ -23,14 +23,14 @@ export default function Footer() {
             href="https://linkedin.com/in/anushka-sarkar-07b2502b9"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1 hover:text-[var(--primary)]"
+            className="footer-interactive-link flex items-center gap-1"
           >
             LinkedIn <ArrowUpRight size={14} />
           </a>
 
           <a
             href="mailto:sarkaranushka614@gmail.com"
-            className="flex items-center gap-1 hover:text-[var(--primary)]"
+            className="footer-interactive-link flex items-center gap-1"
           >
             <Mail size={16} /> Email
           </a>

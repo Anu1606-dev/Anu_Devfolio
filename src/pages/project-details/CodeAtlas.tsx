@@ -1,5 +1,6 @@
-import PagePlaceholder from '../../components/ui/PagePlaceholder'
+import ProjectCaseStudy from '../../components/features/ProjectCaseStudy'
+import { caseStudies } from '../../components/features/caseStudyData'
 
 export default function CodeAtlas() {
-  return <PagePlaceholder title="CodeAtlas" />
+  return <ProjectCaseStudy project={caseStudies.codeatlas} />
 }

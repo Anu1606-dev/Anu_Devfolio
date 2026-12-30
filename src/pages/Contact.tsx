@@ -219,8 +219,9 @@ export default function Contact() {
 
             {status === 'success' && (
               <div className="contact-feedback contact-success" role="status">
+                <span className="contact-success-flower" aria-hidden="true">🌻</span>
                 <CheckCircle2 size={19} />
-                Your message has been sent. Thank you for reaching out! 💜
+                <span>Your message has been sent. Thank you for reaching out! 💜</span>
               </div>
             )}
 
