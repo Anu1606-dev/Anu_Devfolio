@@ -2563,3 +2563,200 @@ body {
   .case-flow-item { flex-basis: auto; min-height: 75px; }
   .case-outro { align-items: flex-start; flex-direction: column; padding: 26px; margin-top: 65px; }
 }
+
+/* =========================================
+   PREMIUM PROJECT ACTION BUTTONS
+========================================= */
+
+.project-actions {
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.project-action-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease,
+    border-color .25s ease;
+}
+
+.project-action-button svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform .25s ease;
+}
+
+/* Lavender — Case Study */
+.project-action-case {
+  color: #fff;
+  background: linear-gradient(135deg, #8052E8, #A17AF4);
+  box-shadow: 0 5px 14px rgba(124, 58, 237, .19);
+}
+
+.project-action-case:hover {
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(124, 58, 237, .28);
+}
+
+/* Blush — Live Demo */
+.project-action-live {
+  color: #9D456A;
+  border-color: #F3C6D8;
+  background: linear-gradient(135deg, #FFF0F5, #FCE4ED);
+}
+
+.project-action-live:hover {
+  color: #873455;
+  border-color: #EBAFC9;
+  box-shadow: 0 7px 18px rgba(225, 125, 165, .17);
+}
+
+/* Clean outlined — GitHub */
+.project-action-github {
+  color: var(--foreground);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.project-action-github:hover {
+  color: var(--primary);
+  border-color: var(--primary-soft);
+  box-shadow: 0 7px 18px rgba(124, 58, 237, .10);
+}
+
+.project-action-button:hover {
+  transform: translateY(-3px);
+}
+
+.project-action-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.project-action-button:focus-visible,
+.case-actions a:focus-visible,
+.case-outro a:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 4px;
+}
+
+/* Individual case-study action buttons */
+.case-actions {
+  align-items: center;
+  gap: 12px;
+}
+
+.case-actions .case-primary-link,
+.case-actions .case-secondary-link {
+  min-height: 48px;
+  padding: 0 21px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease,
+    border-color .25s ease;
+}
+
+.case-actions .case-live-button {
+  color: #fff;
+  background: linear-gradient(135deg, #8052E8, #A17AF4);
+  box-shadow: 0 7px 20px rgba(124, 58, 237, .20);
+}
+
+.case-actions .case-live-button:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 11px 26px rgba(124, 58, 237, .28);
+}
+
+.case-actions .case-github-button {
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.case-actions .case-github-button:hover {
+  color: var(--primary);
+  border-color: var(--primary-soft);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .project-action-live {
+  color: #FFD5E6;
+  border-color: #654055;
+  background: linear-gradient(135deg, #422B3C, #503044);
+}
+
+[data-theme="dark"] .project-action-live:hover {
+  color: #fff;
+  border-color: #B8799A;
+}
+
+[data-theme="dark"] .project-action-github,
+[data-theme="dark"] .case-actions .case-github-button {
+  color: var(--foreground);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+[data-theme="dark"] .project-action-github:hover,
+[data-theme="dark"] .case-actions .case-github-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+@media (max-width: 700px) {
+  .project-actions {
+    gap: 9px;
+  }
+
+  .project-action-button {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .case-actions {
+    gap: 10px;
+  }
+
+  .case-actions .case-primary-link,
+  .case-actions .case-secondary-link {
+    min-height: 45px;
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-action-button,
+  .project-action-button svg,
+  .case-actions .case-primary-link,
+  .case-actions .case-secondary-link {
+    transition: none;
+  }
+
+  .project-action-button:hover,
+  .case-actions .case-live-button:hover,
+  .case-actions .case-github-button:hover {
+    transform: none;
+  }
+}

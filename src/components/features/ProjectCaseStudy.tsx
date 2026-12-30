@@ -55,7 +55,7 @@ export default function ProjectCaseStudy({
           <div className="case-actions">
             {project.liveUrl && (
               <a
-                className="case-primary-link"
+                className="case-primary-link case-live-button"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -65,7 +65,7 @@ export default function ProjectCaseStudy({
             )}
             {project.githubLinks.map((link) => (
               <a
-                className="case-secondary-link"
+                className="case-secondary-link case-github-button"
                 key={link.label}
                 href={link.url}
                 target="_blank"

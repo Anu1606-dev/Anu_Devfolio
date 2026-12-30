@@ -515,7 +515,7 @@ export default function Projects() {
                   {project.route && (
                     <Link
                       to={project.route}
-                      className="project-view-link"
+                      className="project-action-button project-action-case"
                     >
                       Case study <ArrowUpRight size={17} />
                     </Link>
@@ -526,7 +526,7 @@ export default function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-view-link"
+                      className="project-action-button project-action-live"
                     >
                       Live demo <ExternalLink size={15} />
                     </a>
@@ -538,7 +538,7 @@ export default function Projects() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="project-view-link"
+                      className="project-action-button project-action-github"
                     >
                       <Code2 size={15} /> {link.label}
                     </a>
