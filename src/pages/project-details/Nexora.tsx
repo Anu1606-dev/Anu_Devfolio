@@ -1,5 +1,6 @@
-import PagePlaceholder from '../../components/ui/PagePlaceholder'
+import ProjectCaseStudy from '../../components/features/ProjectCaseStudy'
+import { caseStudies } from '../../components/features/caseStudyData'
 
 export default function Nexora() {
-  return <PagePlaceholder title="Nexora" />
+  return <ProjectCaseStudy project={caseStudies.nexora} />
 }
